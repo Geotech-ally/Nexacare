@@ -7,39 +7,32 @@ This React migration preserves your existing HTML, CSS, and JavaScript business 
 ## Project Structure
 
 ```
-frontend/
+frontend-react/
 ├── index.html                    # Entry HTML
 ├── package.json
 ├── vite.config.js
-├── main.jsx                      # React entry point
-├── App.jsx                       # Root component
-├── context/
-│   └── AppContext.jsx            # Global state (replaces vanilla JS 'S' object)
-├── services/
-│   └── api.js                    # API calls (preserved from apiFetch)
-├── components/
-│   ├── Toast.jsx                 # Notifications
-│   ├── AuthBox.jsx               # Login/Register form
-│   ├── Sidebar.jsx               # Navigation
-│   └── Topbar.jsx                # Top navigation bar
-├── pages/
-│   ├── AuthPage.jsx              # Login/Register page
-│   ├── AppPage.jsx               # Main app layout
-│   └── Dashboard.jsx             # Dashboard page
-├── styles/
-│   └── globals.css               # 100% preserved CSS
-└── utils/
-    ├── mockData.js               # Mock data (from data.js)
-    └── helpers.js                # Utilities (from ui.js + app.js)
-
-backend/
-├── manage.py
-├── requirements.txt
-├── settings.py
-└── ...                          # Django application files
+├── src/
+│   ├── main.jsx                 # React entry point
+│   ├── App.jsx                  # Root component
+│   ├── context/
+│   │   └── AppContext.jsx       # Global state (replaces vanilla JS 'S' object)
+│   ├── services/
+│   │   └── api.js               # API calls (preserved from apiFetch)
+│   ├── components/
+│   │   ├── Toast.jsx             # Notifications
+│   │   ├── AuthBox.jsx           # Login/Register form
+│   │   ├── Sidebar.jsx           # Navigation
+│   │   └── Topbar.jsx            # Top navigation bar
+│   ├── pages/
+│   │   ├── AuthPage.jsx          # Login/Register page
+│   │   ├── AppPage.jsx           # Main app layout
+│   │   └── Dashboard.jsx         # Dashboard page
+│   ├── styles/
+│   │   └── globals.css           # 100% preserved CSS
+│   └── utils/
+│       ├── mockData.js           # Mock data (from data.js)
+│       └── helpers.js            # Utilities (from ui.js + app.js)
 ```
-
-This repo is now a monorepo with the frontend app located in `frontend/` and the Django backend located in `backend/`.
 
 ## Key Concepts
 
@@ -136,7 +129,7 @@ import {
 
 ### 5. **CSS - 100% Preserved**
 
-All CSS from `styles.css` copied to `frontend/styles/globals.css`. No changes needed:
+All CSS from `styles.css` copied to `src/styles/globals.css`. No changes needed:
 
 - All classes work as-is
 - Design tokens (CSS variables) preserved
@@ -147,51 +140,23 @@ All CSS from `styles.css` copied to `frontend/styles/globals.css`. No changes ne
 
 ### Installation
 
-From the repository root:
-
 ```bash
+cd frontend-react
 npm install
-npm install --prefix frontend
 ```
 
 ### Development
-
-From the repository root:
 
 ```bash
 npm run dev
 ```
 
-This will start both:
-- Django backend on `http://localhost:8000`
-- Vite frontend on `http://localhost:5173`
+Server will start at `http://localhost:5173`
 
 ### Build
 
-From the repository root:
-
 ```bash
-npm run build --workspace frontend
-```
-
-### Root package.json
-
-The repository root includes a `package.json` file that uses `concurrently` to start both services together:
-
-```json
-{
-  "private": true,
-  "scripts": {
-    "dev": "concurrently \"cd backend && py manage.py runserver 8000\" \"cd frontend && npm run dev\"",
-    "frontend": "cd frontend && npm run dev",
-    "backend": "cd backend && py manage.py runserver 8000",
-    "install:frontend": "npm install --prefix frontend",
-    "install:backend": "py -m pip install -r backend/requirements.txt"
-  },
-  "devDependencies": {
-    "concurrently": "^8.2.0"
-  }
-}
+npm run build
 ```
 
 ## Migration Checklist

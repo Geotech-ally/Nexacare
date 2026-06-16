@@ -1,0 +1,14 @@
+{
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"cd backend && py manage.py runserver 8000\" \"cd frontend && npm run dev\"",
+    "frontend": "cd frontend && npm run dev",
+    "backend": "cd backend && py manage.py runserver 8000",
+    "install:frontend": "npm install --prefix frontend",
+    "install:backend": "py -m pip install -r backend/requirements.txt",
+    "install": "npm run install:frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  }
+}
